@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports — ScratchTrack POS System</title>
+  <link rel="stylesheet" href="global.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+      <div class="brand">ScratchTrack <span>POS System</span></div>
+    </div>
+    <nav class="nav-links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="pos.html">Counter POS</a>
+      <a href="closing.html">Daily Closing</a>
+      <a href="inventory.html">Inventory</a>
+      <a href="lotto.html">Lotto Sales</a>
+      <a href="expenses.html">Expenses</a>
+      <a href="reports.html" class="active">Reports</a>
+    </nav>
+    <div class="nav-user">Glenn O. Silva (Owner) | <a href="login.html">Log out</a></div>
+  </header>
+
+  <div class="app-wrapper">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-title">MAIN MENU</div>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="pos.html">Counter POS</a>
+      <a href="closing.html">Daily Closing</a>
+      <a href="inventory.html">Inventory & Restock</a>
+      <a href="lotto.html">Lotto Sales</a>
+      <a href="expenses.html">Expenses</a>
+      <a href="reports.html" class="active">Reports</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Reports & Net Income Summary</h1>
+          <p>Daily, weekly, and bi-weekly financial overview for Glenn's Lotto Outlet</p>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-outline" onclick="window.print()">Export PDF</button>
+          <button class="btn btn-green" onclick="alert('Exporting Excel (.xlsx) report...')">Export Excel</button>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="kpi-card">
+          <div class="kpi-label">Gross Scratch Sales</div>
+          <div class="kpi-value">₱33,950.00</div>
+          <div class="kpi-sub">This Week</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">10% Scratch Commission</div>
+          <div class="kpi-value">₱3,395.00</div>
+          <div class="kpi-sub">Earned Commission</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Expenses (Wages/Misc)</div>
+          <div class="kpi-value">₱4,200.00</div>
+          <div class="kpi-sub">Deducted from Lotto Comm.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Net Outlet Income</div>
+          <div class="kpi-value" style="color:#16A34A;">₱5,420.00</div>
+          <div class="kpi-sub">Total Comm. minus Expenses</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Weekly Financial & Reconciliation Breakdown</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Scratch Sales</th>
+                <th>10% Comm.</th>
+                <th>Lotto Sales</th>
+                <th>Lotto Comm.</th>
+                <th>Expenses</th>
+                <th>Net Income</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Dec 19, 2026</td>
+                <td>₱4,850.00</td>
+                <td>₱485.00</td>
+                <td>₱18,200.00</td>
+                <td>₱910.00</td>
+                <td>₱600.00</td>
+                <td><strong>₱795.00</strong></td>
+                <td><span class="badge badge-green">Balanced</span></td>
+              </tr>
+              <tr>
+                <td>Dec 18, 2026</td>
+                <td>₱5,200.00</td>
+                <td>₱520.00</td>
+                <td>₱19,500.00</td>
+                <td>₱975.00</td>
+                <td>₱600.00</td>
+                <td><strong>₱895.00</strong></td>
+                <td><span class="badge badge-green">Balanced</span></td>
+              </tr>
+              <tr>
+                <td>Dec 17, 2026</td>
+                <td>₱4,100.00</td>
+                <td>₱410.00</td>
+                <td>₱16,800.00</td>
+                <td>₱840.00</td>
+                <td>₱600.00</td>
+                <td><strong>₱650.00</strong></td>
+                <td><span class="badge badge-amber">Flagged</span></td>
+              </tr>
+              <tr>
+                <td>Dec 16, 2026</td>
+                <td>₱4,650.00</td>
+                <td>₱465.00</td>
+                <td>₱17,400.00</td>
+                <td>₱870.00</td>
+                <td>₱600.00</td>
+                <td><strong>₱735.00</strong></td>
+                <td><span class="badge badge-green">Reviewed</span></td>
+              </tr>
+              <tr style="background:#F8FAFC;font-weight:700;">
+                <td>Total (Weekly)</td>
+                <td>₱33,950.00</td>
+                <td>₱3,395.00</td>
+                <td>₱124,500.00</td>
+                <td>₱6,225.00</td>
+                <td>₱4,200.00</td>
+                <td style="color:#16A34A;">₱5,420.00</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="global.js"></script>
+</body>
+</html>

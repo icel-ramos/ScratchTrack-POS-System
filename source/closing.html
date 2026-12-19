@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Closing — ScratchTrack POS System</title>
+  <link rel="stylesheet" href="global.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+      <div class="brand">ScratchTrack <span>POS System</span></div>
+    </div>
+    <nav class="nav-links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="counter-pos.html">Counter POS</a>
+      <a href="daily-closing.html" class="active">Daily Closing</a>
+      <a href="inventory.html">Inventory</a>
+      <a href="lotto-sales.html">Lotto Sales</a>
+      <a href="expenses.html">Expenses</a>
+      <a href="reports.html">Reports</a>
+    </nav>
+    <div class="nav-user">Teller 2 (Scratch-It) | <a href="login.html">Log out</a></div>
+  </header>
+
+  <div class="app-wrapper">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-title">MAIN MENU</div>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="counter-pos.html">Counter POS</a>
+      <a href="daily-closing.html" class="active">Daily Closing</a>
+      <a href="inventory.html">Inventory & Restock</a>
+      <a href="lotto-sales.html">Lotto Sales</a>
+      <a href="expenses.html">Expenses</a>
+      <a href="reports.html">Reports</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Daily Scratch Card Closing</h1>
+          <p>Saturday, December 19, 2026 — End-of-Shift Card Count & Cash Reconciliation</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Per-Game Card Count (All 7 Games)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Game</th><th>Price</th><th>Opening</th><th>Restock</th><th>Ending Count</th><th>Sold</th><th>Gross Sales</th></tr></thead>
+            <tbody>
+              <tr class="closing-row" data-price="20"><td>Go Bananas</td><td>₱20</td><td><input type="number" class="form-control open-qty" value="150" oninput="computeDailyClosing()"></td><td><input type="number" class="form-control restock-qty" value="0" oninput="computeDailyClosing()"></td><td><input type="number" class="form-control end-qty" value="112" oninput="computeDailyClosing()"></td><td class="sold-cell">38</td><td class="sales-cell">₱760.00</td></tr>
+              <tr class="closing-row" data-price="20"><td>Red Hot</td><td>₱20</td><td><input type="number" class="form-control open-qty" value="120" oninput="computeDailyClosing()"></td><td><input type="number" class="form-control restock-qty" value="0" oninput="computeDailyClosing()"></td><td><input type="number" class="form-control end-qty" value="85" oninput="computeDailyClosing()"></td><td class="sold-cell">35</td><td class="sales-cell">₱700.00</td></tr>
+              <tr class="closing-row" data-price="50"><td>Gold</td><td>₱50</td><td><input type="number" class="form-control open-qty" value="60" oninput="computeDailyClosing()"></td><td><input type="number" class="form-control restock-qty" value="0" oninput="computeDailyClosing()"></td><td><input type="number" class="form-control end-qty" value="42" oninput="computeDailyClosing()"></td><td class="sold-cell">18</td><td class="sales-cell">₱900.00</td></tr>
+              <tr class="closing-row" data-price="50"><td>Ruby</td><td>₱50</td><td><input type="number" class="form-control open-qty" value="80" oninput="computeDailyClosing()"></td><td><input type="number" class="form-control restock-qty" value="0" oninput="computeDailyClosing()"></td><td><input type="number" class="form-control end-qty" value="60" oninput="computeDailyClosing()"></td><td class="sold-cell">20</td><td class="sales-cell">₱1,000.00</td></tr>
+              <tr class="closing-row" data-price="50"><td>Super Go Bananas</td><td>₱50</td><td><input type="number" class="form-control open-qty" value="30" oninput="computeDailyClosing()"></td><td><input type="number" class="form-control restock-qty" value="0" oninput="computeDailyClosing()"></td><td><input type="number" class="form-control end-qty" value="15" oninput="computeDailyClosing()"></td><td class="sold-cell">15</td><td class="sales-cell">₱750.00</td></tr>
+              <tr class="closing-row" data-price="20"><td>Gold 20 (Phased Out)</td><td>₱20</td><td><input type="number" class="form-control open-qty" value="15" oninput="computeDailyClosing()"></td><td><input type="number" class="form-control restock-qty" value="0" oninput="computeDailyClosing()"></td><td><input type="number" class="form-control end-qty" value="13" oninput="computeDailyClosing()"></td><td class="sold-cell">2</td><td class="sales-cell">₱40.00</td></tr>
+              <tr class="closing-row" data-price="100"><td>Keno</td><td>₱100</td><td><input type="number" class="form-control open-qty" value="45" oninput="computeDailyClosing()"></td><td><input type="number" class="form-control restock-qty" value="0" oninput="computeDailyClosing()"></td><td><input type="number" class="form-control end-qty" value="38" oninput="computeDailyClosing()"></td><td class="sold-cell">7</td><td class="sales-cell">₱700.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Cash Reconciliation</h2>
+        <div class="grid-3">
+          <div class="kpi-card"><div class="kpi-label">Total Gross Sales</div><div class="kpi-value" id="closingGross">₱4,850.00</div></div>
+          <div class="kpi-card"><div class="kpi-label">10% Outlet Commission</div><div class="kpi-value" id="closingComm">₱485.00</div></div>
+          <div class="kpi-card"><div class="kpi-label">Expected Cash on Hand</div><div class="kpi-value" id="closingExpected">₱3,650.00</div></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group"><label>Total Winning Payouts Paid Today (PHP)</label><input type="number" id="closingPayouts" class="form-control" value="1200" oninput="computeDailyClosing()"></div>
+          <div class="form-group"><label>Actual Cash Counted in Drawer (PHP)</label><input type="number" id="closingCashCount" class="form-control" value="3650" oninput="computeDailyClosing()"></div>
+        </div>
+        <div class="form-group">
+          <label>Cash Variance: <span id="closingVariance" class="badge badge-green">₱0.00</span></label>
+          <textarea class="form-control" rows="2" placeholder="Variance note (required if cash count differs from expected cash)..."></textarea>
+        </div>
+        <button class="btn btn-primary" onclick="alert('Daily Closing Saved & Logged!')">Submit Daily Closing</button>
+      </div>
+    </main>
+  </div>
+  <script src="global.js"></script>
+</body>
+</html>

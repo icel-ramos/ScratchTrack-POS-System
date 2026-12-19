@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — ScratchTrack POS System</title>
+  <link rel="stylesheet" href="global.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+      <div class="brand">ScratchTrack <span>POS System</span></div>
+    </div>
+    <nav class="nav-links">
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="pos.html">Counter POS</a>
+      <a href="closing.html">Daily Closing</a>
+      <a href="inventory.html">Inventory</a>
+      <a href="lotto.html">Lotto Sales</a>
+      <a href="expenses.html">Expenses</a>
+      <a href="reports.html">Reports</a>
+    </nav>
+    <div class="nav-user">Teller 2 (Scratch-It) | <a href="login.html">Log out</a></div>
+  </header>
+
+  <div class="app-wrapper">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-title">MAIN MENU</div>
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="pos.html">Counter POS</a>
+      <a href="closing.html">Daily Closing</a>
+      <a href="inventory.html">Inventory & Restock</a>
+      <a href="lotto.html">Lotto Sales</a>
+      <a href="expenses.html">Expenses</a>
+      <a href="reports.html">Reports</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Saturday, December 19, 2026 — Lotto Outlet Summary</p>
+        </div>
+        <div class="btn-group">
+          <a href="pos.html" class="btn btn-yellow">+ Open Counter POS</a>
+          <a href="daily-closing.html" class="btn btn-primary">+ New Daily Closing</a>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="kpi-card"><div class="kpi-label">Scratch Sales Today</div><div class="kpi-value">₱4,850.00</div><div class="kpi-sub">175 cards sold across 7 games</div></div>
+        <div class="kpi-card"><div class="kpi-label">10% Commission</div><div class="kpi-value">₱485.00</div><div class="kpi-sub">₱2 / ₱5 / ₱10 per card earned</div></div>
+        <div class="kpi-card"><div class="kpi-label">Winning Payouts</div><div class="kpi-value">₱1,200.00</div><div class="kpi-sub">8 verified tickets paid</div></div>
+        <div class="kpi-card"><div class="kpi-label">Expected Cash</div><div class="kpi-value">₱3,650.00</div><div class="kpi-sub">Variance: ₱0.00 (Balanced)</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Recent Daily Closings</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Gross Sales</th><th>Commission</th><th>Payouts</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Dec 19, 2026</td><td>₱4,850.00</td><td>₱485.00</td><td>₱1,200.00</td><td><span class="badge badge-green">Balanced</span></td></tr>
+                <tr><td>Dec 18, 2026</td><td>₱5,200.00</td><td>₱520.00</td><td>₱1,500.00</td><td><span class="badge badge-green">Balanced</span></td></tr>
+                <tr><td>Dec 17, 2026</td><td>₱4,100.00</td><td>₱410.00</td><td>₱900.00</td><td><span class="badge badge-amber">Flagged</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Low Stock Alerts by Game</h2>
+          <div class="alert-pill" style="background:#FEE2E2;color:#991B1B;">Super Go Bananas (₱50) — 15 left</div>
+          <div class="alert-pill" style="background:#FEF3C7;color:#92400E;">Gold 20 (₱20) — 13 left (Phased Out)</div>
+          <div class="alert-pill" style="background:#FEF9C3;color:#854D0E;">Keno (₱100) — 38 left</div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="global.js"></script>
+</body>
+</html>

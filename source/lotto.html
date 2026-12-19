@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lotto Sales — ScratchTrack POS System</title>
+  <link rel="stylesheet" href="global.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+      <div class="brand">ScratchTrack <span>POS System</span></div>
+    </div>
+    <nav class="nav-links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="pos.html">Counter POS</a>
+      <a href="closing.html">Daily Closing</a>
+      <a href="inventory.html">Inventory</a>
+      <a href="lotto.html" class="active">Lotto Sales</a>
+      <a href="expenses.html">Expenses</a>
+      <a href="reports.html">Reports</a>
+    </nav>
+    <div class="nav-user">Rolando M. Ramos (Acting Manager) | <a href="login.html">Log out</a></div>
+  </header>
+
+  <div class="app-wrapper">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-title">MAIN MENU</div>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="pos.html">Counter POS</a>
+      <a href="closing.html">Daily Closing</a>
+      <a href="inventory.html">Inventory & Restock</a>
+      <a href="lotto.html" class="active">Lotto Sales</a>
+      <a href="expenses.html">Expenses</a>
+      <a href="reports.html">Reports</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Lotto Sales & Cash Reconciliation</h1>
+          <p>Saturday, December 19, 2026 — End-of-Day PCSO Lotto Terminal Printout Reconciliation</p>
+        </div>
+      </div>
+
+      <div class="grid-2-equal">
+        <div class="card">
+          <h2>Daily Lotto Terminal & Cash Entry</h2>
+          <div class="form-group"><label>Sales Date</label><input type="date" class="form-control" value="2026-12-19"></div>
+          <div class="form-grid-2">
+            <div class="form-group"><label>Gross Lotto Sales (PHP)</label><input type="number" class="form-control" value="18200.00"></div>
+            <div class="form-group"><label>Lotto Payouts (PHP)</label><input type="number" class="form-control" value="3500.00"></div>
+            <div class="form-group"><label>Commission (PHP)</label><input type="number" class="form-control" value="910.00"></div>
+            <div class="form-group"><label>Withholding Tax / WTax (PHP)</label><input type="number" class="form-control" value="91.00"></div>
+            <div class="form-group"><label>Doc. Stamp Tax / DST (PHP)</label><input type="number" class="form-control" value="0.00"></div>
+            <div class="form-group"><label>Terminal Net / Balance Due (PHP)</label><input type="number" id="lottoNet" class="form-control" value="13881.00" oninput="computeLottoVariance()"></div>
+          </div>
+          <div class="form-group"><label>Actual Lotto Cash Counted (PHP)</label><input type="number" id="lottoCash" class="form-control" value="13881.00" oninput="computeLottoVariance()"></div>
+          <div class="form-group">
+            <label>Lotto Cash Variance: <span id="lottoVarianceBadge" class="badge badge-green">₱0.00 (Balanced)</span></label>
+            <textarea class="form-control" rows="2" placeholder="Explain any lotto cash shortage or overage..."></textarea>
+          </div>
+          <button class="btn btn-primary btn-full" onclick="alert('Lotto Sales Reconciliation Saved!')">Save Lotto Reconciliation</button>
+        </div>
+
+        <div class="card">
+          <h2>Weekly Lotto Totals (PCSO Settlement Helper)</h2>
+          <div class="grid-3">
+            <div class="kpi-card"><div class="kpi-label">Weekly Gross Sales</div><div class="kpi-value">₱124,500</div></div>
+            <div class="kpi-card"><div class="kpi-label">Weekly Comm.</div><div class="kpi-value">₱6,225</div></div>
+            <div class="kpi-card"><div class="kpi-label">Weekly Variance</div><div class="kpi-value" style="color:#16A34A;">₱0.00</div></div>
+          </div>
+          <h2>Recent Daily Lotto Reconciliations</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Terminal Net</th><th>Cash Counted</th><th>Variance</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Dec 19, 2026</td><td>₱13,881.00</td><td>₱13,881.00</td><td>₱0.00</td><td><span class="badge badge-green">Balanced</span></td></tr>
+                <tr><td>Dec 18, 2026</td><td>₱14,920.00</td><td>₱14,920.00</td><td>₱0.00</td><td><span class="badge badge-green">Balanced</span></td></tr>
+                <tr><td>Dec 17, 2026</td><td>₱12,450.00</td><td>₱12,430.00</td><td>-₱20.00</td><td><span class="badge badge-amber">Flagged</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="global.js"></script>
+</body>
+</html>

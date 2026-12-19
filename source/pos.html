@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counter POS — ScratchTrack POS System</title>
+  <link rel="stylesheet" href="global.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+      <div class="brand">ScratchTrack <span>POS System</span></div>
+    </div>
+    <nav class="nav-links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="pos.html" class="active">Counter POS</a>
+      <a href="closing.html">Daily Closing</a>
+      <a href="inventory.html">Inventory</a>
+      <a href="lotto.html">Lotto Sales</a>
+      <a href="expenses.html">Expenses</a>
+      <a href="reports.html">Reports</a>
+    </nav>
+    <div class="nav-user">Teller 2 (Scratch-It) | <a href="login.html">Log out</a></div>
+  </header>
+
+  <div class="app-wrapper">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-title">MAIN MENU</div>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="pos.html" class="active">Counter POS</a>
+      <a href="closing.html">Daily Closing</a>
+      <a href="inventory.html">Inventory & Restock</a>
+      <a href="lotto.html">Lotto Sales</a>
+      <a href="expenses.html">Expenses</a>
+      <a href="reports.html">Reports</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Sell Scratch-It Cards by Game (Tap to Add)</h2>
+          <div class="game-grid">
+            <button class="game-tile tile-red" onclick="addCardToCart('Red Hot (₱20)', 20)"><h3>Red Hot</h3><div class="price">₱20.00</div><span class="stock-tag">Stock: 85 left</span></button>
+            <button class="game-tile tile-yellow" onclick="addCardToCart('Go Bananas (₱20)', 20)"><h3>Go Bananas</h3><div class="price">₱20.00</div><span class="stock-tag">Stock: 112 left</span></button>
+            <button class="game-tile tile-phased" onclick="addCardToCart('Gold 20 (₱20)', 20)"><h3>Gold 20</h3><div class="price">₱20.00</div><span class="stock-tag">Stock: 13 left</span></button>
+            <button class="game-tile tile-ruby" onclick="addCardToCart('Ruby (₱50)', 50)"><h3>Ruby</h3><div class="price">₱50.00</div><span class="stock-tag">Stock: 60 left</span></button>
+            <button class="game-tile tile-gold" onclick="addCardToCart('Gold (₱50)', 50)"><h3>Gold</h3><div class="price">₱50.00</div><span class="stock-tag">Stock: 42 left</span></button>
+            <button class="game-tile tile-orange" onclick="addCardToCart('Super Go Bananas (₱50)', 50)"><h3>Super Go Bananas</h3><div class="price">₱50.00</div><span class="stock-tag">Stock: 15 left</span></button>
+            <button class="game-tile tile-blue" onclick="addCardToCart('Keno (₱100)', 100)"><h3>Keno</h3><div class="price">₱100.00</div><span class="stock-tag">Stock: 38 left</span></button>
+          </div>
+
+          <h2>Deduct Winning Payout (Verified Ticket)</h2>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Game (Optional)</label>
+              <select class="form-control"><option>Red Hot (₱20)</option><option>Go Bananas (₱20)</option><option>Ruby (₱50)</option><option>Keno (₱100)</option></select>
+            </div>
+            <div class="form-group">
+              <label>Verified Prize Amount (PHP)</label>
+              <input type="number" id="payoutAmount" class="form-control" placeholder="50.00">
+            </div>
+          </div>
+          <button class="btn btn-red" onclick="applyWinningPayout()">Deduct Payout</button>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h2 style="margin:0;">Current Counter Transaction</h2>
+            <span class="badge badge-green">Order #1043</span>
+          </div>
+          <div id="cartItems"></div>
+          <div style="background:#F8FAFC;padding:14px;border-radius:8px;margin:14px 0;">
+            <div style="display:flex;justify-content:space-between;font-size:13px;"><span>Gross Card Sales:</span><strong id="posGross">₱190.00</strong></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;color:#CE1126;"><span>Less Winning Payout:</span><strong id="posLessPayout">-₱50.00</strong></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;"><span>10% Outlet Commission:</span><strong id="posComm">₱19.00</strong></div>
+            <hr style="margin:10px 0;border:0;border-top:1px solid #CBD5E1;">
+            <div style="display:flex;justify-content:space-between;font-size:18px;color:#0038A8;"><strong>NET CASH DUE:</strong><strong id="posNetDue">₱140.00</strong></div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group"><label>Cash Tendered</label><input type="number" id="cashTendered" class="form-control" value="200" oninput="computeChange()"></div>
+            <div class="form-group"><label>Change Due</label><div id="changeDue" class="form-control" style="background:#ECFDF5;color:#16A34A;font-weight:700;">₱60.00</div></div>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-outline" onclick="clearPosCart()">Clear</button>
+            <button class="btn btn-green" style="flex:1;" onclick="alert('Transaction saved & stock auto-deducted!')">Complete & Auto-Deduct Stock</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="global.js"></script>
+</body>
+</html>
